@@ -19,6 +19,7 @@ namespace CalculatingSalary
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainViewModel(new RunCommand());
         }
     }
 }
