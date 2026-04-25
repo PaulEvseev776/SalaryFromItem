@@ -30,12 +30,10 @@ namespace CalculatingSalary
             try
             {
                 xslt.Load("DataToEmployee.xslt");
-                MessageBox.Show("xslt Loaded");
-
+                
                 XmlDocument xmlInDoc = new();
                 xmlInDoc.Load("Data1.xml");
-                MessageBox.Show("xml Loaded");
-
+                
                 using(XmlWriter writer = XmlWriter.Create("Employees.xml"))
                 {
                     xslt.Transform(xmlInDoc,writer);
@@ -61,7 +59,7 @@ namespace CalculatingSalary
                         foreach(XmlNode childNode in node.ChildNodes)
                         {
                             string amountString = childNode.Attributes.GetNamedItem("amount").Value;
-                            double amount = Double.Parse(amountString);
+                            decimal amount = Decimal.Parse(amountString);
 
                             string mountString = childNode.Attributes.GetNamedItem("mount").Value;
                             Mounts mount = mounts.Where(x => x.ToString() == mountString).First();
@@ -73,12 +71,17 @@ namespace CalculatingSalary
                             };
 
                             employee.Salaries.Add(salary);
-
                         }
 
+                        employee.SetTotal();
+                        XmlAttribute totalAttr = xmlOutDoc.CreateAttribute("total");
+                        XmlText totalText = xmlOutDoc.CreateTextNode(employee.Total.ToString());
+                        totalAttr.AppendChild(totalText);
+                        node.Attributes.Append(totalAttr);
                         OnNewEmployee(employee);
                     }
                 }
+                xmlOutDoc.Save("Employees.xml");
             }
             catch(Exception ex)
             {

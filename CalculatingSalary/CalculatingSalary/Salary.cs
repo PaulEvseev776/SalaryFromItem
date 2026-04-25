@@ -6,7 +6,7 @@ namespace CalculatingSalary
 {
     public class Salary
     {
-        public double Amount { get; set; }
+        public decimal Amount { get; set; }
         public Mounts Mount { get; set; }
     }
 }

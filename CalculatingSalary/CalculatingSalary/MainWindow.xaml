@@ -17,6 +17,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
                 <TextBlock Margin="10" Text="{Binding Name}" Width="50" VerticalAlignment="Center" />
                 <TextBlock Margin="10" Text="{Binding Surname}" Width="50" VerticalAlignment="Center" />
+                <TextBlock Margin="10" Text="{Binding Total}" Width="50" VerticalAlignment="Center" />
                 <ListView Margin="10" ItemsSource="{Binding Salaries}" ItemTemplate="{StaticResource SalaryTemplate}" HorizontalContentAlignment="Left" />
             </StackPanel>
         </DataTemplate>
