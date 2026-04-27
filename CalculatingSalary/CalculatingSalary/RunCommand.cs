@@ -13,6 +13,7 @@ namespace CalculatingSalary
     public class RunCommand : INewEmployeeCommand
     {
         public event EventHandler<NewEmployeeEventArgs> NewEmployee;
+        public event EventHandler<EventArgs> NewRunning;
         
         public event EventHandler? CanExecuteChanged
         {
@@ -27,6 +28,7 @@ namespace CalculatingSalary
 
         public void Execute(object? parameter)
         {
+            OnNewRunning();
             XslCompiledTransform xslt = new();
             try
             {
@@ -99,6 +101,11 @@ namespace CalculatingSalary
         protected void OnNewEmployee(Employee e)
         {
             NewEmployee?.Invoke(this, new NewEmployeeEventArgs(e));
+        }
+
+        protected void OnNewRunning()
+        { 
+            NewRunning?.Invoke(this, EventArgs.Empty);
         }
 
         private void AddAttribute(XmlDocument document, String attrName, String attrValue, XmlNode node)

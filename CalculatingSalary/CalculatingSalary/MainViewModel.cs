@@ -14,6 +14,7 @@ namespace CalculatingSalary
         {
             RunCommand = command;
             RunCommand.NewEmployee += AddEmployee;
+            RunCommand.NewRunning += ClearEmployees;
         }
 
         public INewEmployeeCommand RunCommand { get; private set; }
@@ -21,6 +22,11 @@ namespace CalculatingSalary
         private void AddEmployee(object Sender, NewEmployeeEventArgs e)
         {
             Employees.Add(e.Employee);
+        }
+
+        private void ClearEmployees(object Sender, EventArgs e)
+        {
+            Employees.Clear();
         }
     }
 }

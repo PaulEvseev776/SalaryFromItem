@@ -8,5 +8,6 @@ namespace CalculatingSalary
     public interface INewEmployeeCommand : ICommand
     {
         event EventHandler<NewEmployeeEventArgs> NewEmployee;
+        event EventHandler<EventArgs> NewRunning;
     }
 }
