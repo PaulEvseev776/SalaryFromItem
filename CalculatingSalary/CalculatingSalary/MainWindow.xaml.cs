@@ -16,10 +16,21 @@ namespace CalculatingSalary
     /// </summary>
     public partial class MainWindow : Window
     {
+        private MainViewModel viewModel = new MainViewModel(new RunCommand());
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainViewModel(new RunCommand());
+            DataContext = viewModel;
+        }
+
+        private void btnAddItem_Click(object sender, RoutedEventArgs e)
+        {
+            AddItemWindow addItemWindow = new AddItemWindow();
+            if (addItemWindow.ShowDialog().Value)
+            {
+                viewModel.Employees.Clear();
+                viewModel.RunCommand.Execute(null);
+            }
         }
     }
 }
