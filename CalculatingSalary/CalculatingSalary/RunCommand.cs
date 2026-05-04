@@ -50,8 +50,8 @@ namespace CalculatingSalary
 
                 if (root != null)
                 {
-                    decimal totalSum = 0.0m;
-
+                    var employees = new List<Employee>();
+                    
                     foreach (XmlNode? node in root.ChildNodes)
                     {
                         Employee employee = new()
@@ -63,7 +63,7 @@ namespace CalculatingSalary
 
                         foreach (XmlNode childNode in node.ChildNodes)
                         {
-                            string amountString = childNode.Attributes.GetNamedItem("amount").Value;
+                            string amountString = childNode.Attributes.GetNamedItem("amount").Value.Replace('.',','); ;
                             decimal amount = Decimal.Parse(amountString);
 
                             string mountString = childNode.Attributes.GetNamedItem("mount").Value;
@@ -78,15 +78,13 @@ namespace CalculatingSalary
                             employee.Salaries.Add(salary);
                         }
 
-                        employee.SetTotal();
-                        totalSum += employee.Total;
-
-                        AddAttribute(xmlOutDoc, "total", employee.Total.ToString(), node);
+                        employees.Add(employee);
+                        Helper.AddAttribute(xmlOutDoc, "total", employee.Total.ToString(), node);
                         OnNewEmployee(employee);
                     }
 
                     XmlElement pay = xmlInDoc.DocumentElement;
-                    AddAttribute(xmlInDoc, "totalSum", totalSum.ToString(), pay);
+                    Helper.AddAttribute(xmlInDoc, "totalSum",Helper.Sum(employees.Select(x => x.Total)).ToString(), pay);
                     xmlInDoc.Save("Data1.xml");
                     xmlOutDoc.Save("Employees.xml");
                 }
@@ -106,14 +104,6 @@ namespace CalculatingSalary
         protected void OnNewRunning()
         { 
             NewRunning?.Invoke(this, EventArgs.Empty);
-        }
-
-        private void AddAttribute(XmlDocument document, String attrName, String attrValue, XmlNode node)
-        {
-            XmlAttribute attr = document.CreateAttribute(attrName);
-            XmlText text = document.CreateTextNode(attrValue);
-            attr.AppendChild(text);
-            node?.Attributes?.Append(attr);
         }
     }
 }

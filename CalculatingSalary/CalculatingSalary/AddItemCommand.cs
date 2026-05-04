@@ -50,10 +50,7 @@ namespace CalculatingSalary
 
             foreach(var key in parameters.Keys)
             {
-                XmlAttribute attr = xmlDoc.CreateAttribute(key);
-                XmlText value = xmlDoc.CreateTextNode(parameters[key]);
-                attr.AppendChild(value);
-                itemElement.Attributes.Append(attr);
+                Helper.AddAttribute(xmlDoc,key,parameters[key],itemElement);
             }
 
             pay?.AppendChild(itemElement);
