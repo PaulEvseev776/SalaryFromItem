@@ -5,7 +5,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CalculatingSalary
+namespace CalculatingSalary.Statics
 {
     public static class FilesSettings
     {

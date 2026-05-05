@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CalculatingSalary
+namespace CalculatingSalary.Models
 {
     public class Salary
     {

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using CalculatingSalary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Navigation;
 
-namespace CalculatingSalary
+namespace CalculatingSalary.ViewModels
 {
     public class AddItemViewModel
     {

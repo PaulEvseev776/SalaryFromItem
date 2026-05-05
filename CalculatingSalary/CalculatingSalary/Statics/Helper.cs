@@ -4,7 +4,7 @@ using System.Text;
 using System.Windows.Navigation;
 using System.Xml;
 
-namespace CalculatingSalary
+namespace CalculatingSalary.Statics
 {
     public static class Helper
     {

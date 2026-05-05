@@ -1,4 +1,6 @@
-﻿using Microsoft.Win32;
+﻿using CalculatingSalary.Models;
+using CalculatingSalary.Statics;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
@@ -10,7 +12,7 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Xsl;
 
-namespace CalculatingSalary
+namespace CalculatingSalary.Commands
 {
     public class RunCommand : INewEmployeeCommand
     {
