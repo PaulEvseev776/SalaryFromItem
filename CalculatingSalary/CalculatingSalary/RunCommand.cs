@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
@@ -28,22 +30,54 @@ namespace CalculatingSalary
 
         public void Execute(object? parameter)
         {
-            OnNewRunning();
-            XslCompiledTransform xslt = new();
             try
             {
-                xslt.Load("DataToEmployee.xslt");
+
+                OnNewRunning();
+
+                string xsltFileName = "";
+                string inFileName = "";
+                string outFileName = "";
+
+                MessageBox.Show("Задайте xslt-файл");
+                OpenFileDialog openFileDialog = new();
+                openFileDialog.Filter = "xslt-file (*.xslt)|*.xslt";
+
+                if (openFileDialog.ShowDialog() == true)
+                { 
+                    xsltFileName = openFileDialog.FileName;
+                }
+
+                XslCompiledTransform xslt = new();
+                xslt.Load(xsltFileName);
+
+                MessageBox.Show("Задайте входной xml-файл");
+                openFileDialog.Filter = "входной xml-file (*.xml)|*.xml";
+
+                if (openFileDialog.ShowDialog() == true)
+                {
+                    inFileName = openFileDialog.FileName;
+                }
+
+                MessageBox.Show("Задайте выходной xml-файл");
+                SaveFileDialog saveFileDialog = new();
+                saveFileDialog.Filter = "выходной xml-file (*.xml)|*.xml";
+
+                if (saveFileDialog.ShowDialog() == true)
+                {
+                    outFileName = saveFileDialog.FileName;
+                }
 
                 XmlDocument xmlInDoc = new();
-                xmlInDoc.Load("Data1.xml");
+                xmlInDoc.Load(inFileName);
 
-                using (XmlWriter writer = XmlWriter.Create("Employees.xml"))
+                using (XmlWriter writer = XmlWriter.Create(outFileName))
                 {
                     xslt.Transform(xmlInDoc, writer);
                 }
 
                 XmlDocument xmlOutDoc = new();
-                xmlOutDoc.Load("Employees.xml");
+                xmlOutDoc.Load(outFileName);
                 XmlElement? root = xmlOutDoc.DocumentElement;
 
                 Mounts[] mounts = (Mounts[])Enum.GetValues(typeof(Mounts));
@@ -51,7 +85,7 @@ namespace CalculatingSalary
                 if (root != null)
                 {
                     var employees = new List<Employee>();
-                    
+
                     foreach (XmlNode? node in root.ChildNodes)
                     {
                         Employee employee = new()
@@ -63,7 +97,7 @@ namespace CalculatingSalary
 
                         foreach (XmlNode childNode in node.ChildNodes)
                         {
-                            string amountString = childNode.Attributes.GetNamedItem("amount").Value.Replace('.',','); ;
+                            string amountString = childNode.Attributes.GetNamedItem("amount").Value.Replace('.', ','); ;
                             decimal amount = Decimal.Parse(amountString);
 
                             string mountString = childNode.Attributes.GetNamedItem("mount").Value;
@@ -84,9 +118,12 @@ namespace CalculatingSalary
                     }
 
                     XmlElement pay = xmlInDoc.DocumentElement;
-                    Helper.AddAttribute(xmlInDoc, "totalSum",Helper.Sum(employees.Select(x => x.Total)).ToString(), pay);
-                    xmlInDoc.Save("Data1.xml");
-                    xmlOutDoc.Save("Employees.xml");
+                    if (pay.ChildNodes[0].Name == "item")
+                    {
+                        Helper.AddAttribute(xmlInDoc, "totalSum", Helper.Sum(employees.Select(x => x.Total)).ToString(), pay);
+                        xmlInDoc.Save(inFileName);
+                    }
+                    xmlOutDoc.Save(outFileName);
                 }
             }
 
