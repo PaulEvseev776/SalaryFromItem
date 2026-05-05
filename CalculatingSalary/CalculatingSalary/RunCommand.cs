@@ -35,39 +35,13 @@ namespace CalculatingSalary
 
                 OnNewRunning();
 
-                string xsltFileName = "";
-                string inFileName = "";
-                string outFileName = "";
-
-                MessageBox.Show("Задайте xslt-файл");
-                OpenFileDialog openFileDialog = new();
-                openFileDialog.Filter = "xslt-file (*.xslt)|*.xslt";
-
-                if (openFileDialog.ShowDialog() == true)
-                { 
-                    xsltFileName = openFileDialog.FileName;
-                }
+                string xsltFileName = FilesSettings.XsltFileName;
+                string inFileName = FilesSettings.InFileName;
+                string outFileName = FilesSettings.OutFileName;
 
                 XslCompiledTransform xslt = new();
                 xslt.Load(xsltFileName);
-
-                MessageBox.Show("Задайте входной xml-файл");
-                openFileDialog.Filter = "входной xml-file (*.xml)|*.xml";
-
-                if (openFileDialog.ShowDialog() == true)
-                {
-                    inFileName = openFileDialog.FileName;
-                }
-
-                MessageBox.Show("Задайте выходной xml-файл");
-                SaveFileDialog saveFileDialog = new();
-                saveFileDialog.Filter = "выходной xml-file (*.xml)|*.xml";
-
-                if (saveFileDialog.ShowDialog() == true)
-                {
-                    outFileName = saveFileDialog.FileName;
-                }
-
+                
                 XmlDocument xmlInDoc = new();
                 xmlInDoc.Load(inFileName);
 

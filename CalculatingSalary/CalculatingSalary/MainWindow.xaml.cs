@@ -28,7 +28,6 @@ namespace CalculatingSalary
             AddItemWindow addItemWindow = new AddItemWindow();
             if (addItemWindow.ShowDialog().Value)
             {
-                viewModel.Employees.Clear();
                 viewModel.RunCommand.Execute(null);
             }
         }

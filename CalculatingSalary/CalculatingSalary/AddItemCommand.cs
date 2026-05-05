@@ -43,8 +43,9 @@ namespace CalculatingSalary
                 throw new Exception("Месяц не выбран!");
             }
 
+            string inFileName = FilesSettings.InFileName;
             XmlDocument xmlDoc = new();
-            xmlDoc.Load("Data1.xml");
+            xmlDoc.Load(inFileName);
             XmlElement? pay = xmlDoc.DocumentElement;
             XmlElement itemElement = xmlDoc.CreateElement("item");
 
@@ -54,7 +55,7 @@ namespace CalculatingSalary
             }
 
             pay?.AppendChild(itemElement);
-            xmlDoc.Save("Data1.xml");
+            xmlDoc.Save(inFileName);
         }
     }
 }

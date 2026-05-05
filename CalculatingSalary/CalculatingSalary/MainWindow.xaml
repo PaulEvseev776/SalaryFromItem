@@ -10,7 +10,7 @@
         <DataTemplate x:Key="SalaryTemplate">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
                 <TextBlock Margin="10" Text="{Binding Amount}" Width="50" Height="Auto" />
-                <TextBlock Margin="10" Text="{Binding Mount}" Width="50" Height="Auto" />
+                <TextBlock Margin="10" Text="{Binding Mount}" Width="70" Height="Auto" />
             </StackPanel>
         </DataTemplate>
         <DataTemplate x:Key="EmployeeTemplate">
